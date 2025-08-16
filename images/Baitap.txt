@@ -1,0 +1,123 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.OutputEncoding = System.Text.Encoding.UTF8;
+        while (true)
+        {
+            Console.Clear();
+            Console.WriteLine("========== MENU ==========");
+            Console.WriteLine("1. Tính tổng S = 2 + 4 + ... + n");
+            Console.WriteLine("2. Tính tổng S = 1 + 1/2 + ... + 1/n");
+            Console.WriteLine("3. Kiểm tra số nguyên tố");
+            Console.WriteLine("4. Kiểm tra 3 cạnh của tam giác");
+            Console.WriteLine("5. Hiển thị chuỗi Fibonacci");
+            Console.WriteLine("0. Thoát");
+            Console.Write("Nhập lựa chọn của bạn: ");
+            
+            if (!int.TryParse(Console.ReadLine(), out int choice) || choice < 0 || choice > 5)
+            {
+                Console.WriteLine("Lựa chọn không hợp lệ! Nhấn phím bất kỳ để thử lại.");
+                Console.ReadKey();
+                continue;
+            }
+            
+            if (choice == 0) break;
+            
+            switch (choice)
+            {
+                case 1:
+                    TinhTongChan(); // Bài 1: Tính tổng các số chẵn từ 2 đến n
+                    break;
+                case 2:
+                    TinhTongPhanSo(); // Bài 2: Tính tổng phân số 1 + 1/2 + ... + 1/n
+                    break;
+                case 3:
+                    KiemTraSoNguyenTo(); // Bài 3: Kiểm tra số nguyên tố
+                    break;
+                case 4:
+                    KiemTraTamGiac(); // Bài 4: Kiểm tra 3 số có phải là tam giác không
+                    break;
+                case 5:
+                    HienThiFibonacci(); // Bài 5: Hiển thị chuỗi Fibonacci
+                    break;
+            }
+        }
+    }
+
+    // Bài 1: Tính tổng các số chẵn từ 2 đến n
+    static void TinhTongChan()
+    {
+        Console.Write("Nhập số nguyên dương n: ");
+        int n = int.Parse(Console.ReadLine());
+        int sum = 0;
+        for (int i = 2; i <= n; i += 2)
+            sum += i;
+        Console.WriteLine($"Tổng S = {sum}");
+        Console.ReadKey();
+    }
+
+    // Bài 2: Tính tổng phân số 1 + 1/2 + ... + 1/n
+    static void TinhTongPhanSo()
+    {
+        Console.Write("Nhập số nguyên dương n: ");
+        int n = int.Parse(Console.ReadLine());
+        double sum = 0;
+        for (int i = 1; i <= n; i++)
+            sum += 1.0 / i;
+        Console.WriteLine($"Tổng S = {sum}");
+        Console.ReadKey();
+    }
+
+    // Bài 3: Kiểm tra số nguyên tố
+    static void KiemTraSoNguyenTo()
+    {
+        Console.Write("Nhập số nguyên: ");
+        int n = int.Parse(Console.ReadLine());
+        bool isPrime = n > 1;
+        
+        for (int i = 2; i * i <= n; i++)
+            if (n % i == 0) { isPrime = false; break; }
+        Console.WriteLine(isPrime ? "Là số nguyên tố" : "Không phải số nguyên tố");
+        Console.ReadKey();
+    }
+
+    // Bài 4: Kiểm tra 3 số có phải là 3 cạnh của tam giác không
+    static void KiemTraTamGiac()
+    {
+        Console.Write("Nhập 3 cạnh a, b, c: ");
+        string[] input = Console.ReadLine().Split();
+        int a = int.Parse(input[0]), b = int.Parse(input[1]), c = int.Parse(input[2]);
+        if (a + b > c && a + c > b && b + c > a)
+        {
+            Console.Write("Là tam giác ");
+            if (a == b && b == c) Console.WriteLine("đều");
+            else if (a == b || a == c || b == c) Console.WriteLine("cân");
+            else if (a * a + b * b == c * c || a * a + c * c == b * b || b * b + c * c == a * a)
+                Console.WriteLine("vuông");
+            else Console.WriteLine("thường");
+        }
+        else Console.WriteLine("Không phải tam giác");
+        Console.ReadKey();
+    }
+
+    // Bài 5: Hiển thị chuỗi Fibonacci
+    static void HienThiFibonacci()
+    {
+        Console.Write("Nhập số lượng số Fibonacci n: ");
+        int n = int.Parse(Console.ReadLine());
+        int a = 0, b = 1;
+        Console.Write("Chuỗi Fibonacci: {0} {1} ", a, b);
+        for (int i = 2; i < n; i++)
+        {
+            int c = a + b;
+            Console.Write(c + " ");
+            a = b;
+            b = c;
+        }
+        Console.WriteLine();
+        Console.ReadKey();
+    }
+}
